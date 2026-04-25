@@ -1,12 +1,12 @@
 {
-    "version":  2,
-    "buildCommand":  "npm install --prefix ./client \u0026\u0026 npm run build --prefix ./client",
-    "outputDirectory":  "client/dist",
-    "routes":  [
-                   {
-                       "src":  "/(.*)",
-                       "dest":  "/index.html"
-                   }
-               ],
-    "name":  "student-intelligence-system"
+    "version": 2,
+    "buildCommand": "npm install && npm run build",
+    "outputDirectory": "dist",
+    "routes": [
+        {
+            "src": "/(.*)",
+            "dest": "/index.html"
+        }
+    ],
+    "name": "student-intelligence-system"
 }
