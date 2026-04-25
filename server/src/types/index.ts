@@ -8,6 +8,8 @@ export interface IAuthenticatedRequest extends Request {
     id: string;
     email: string;
     role: string;
+    firstName?: string;
+    lastName?: string;
   };
 }
 

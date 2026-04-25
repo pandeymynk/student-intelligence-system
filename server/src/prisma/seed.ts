@@ -1,4 +1,4 @@
-import { PrismaClient, Role } from "@prisma/client";
+import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
@@ -15,7 +15,7 @@ async function main() {
       password: await bcrypt.hash("password123", 10),
       firstName: "Admin",
       lastName: "User",
-      role: Role.SUPER_ADMIN,
+      role: "SUPER_ADMIN",
       active: true,
     },
   });
@@ -28,7 +28,7 @@ async function main() {
       password: await bcrypt.hash("password123", 10),
       firstName: "John",
       lastName: "Doe",
-      role: Role.STUDENT,
+      role: "STUDENT",
       active: true,
     },
   });
@@ -41,7 +41,7 @@ async function main() {
       password: await bcrypt.hash("password123", 10),
       firstName: "Jane",
       lastName: "Smith",
-      role: Role.STUDENT,
+      role: "STUDENT",
       active: true,
     },
   });
@@ -54,7 +54,7 @@ async function main() {
       password: await bcrypt.hash("password123", 10),
       firstName: "Robert",
       lastName: "Doe",
-      role: Role.PARENT,
+      role: "PARENT",
       active: true,
     },
   });
@@ -67,7 +67,7 @@ async function main() {
       password: await bcrypt.hash("password123", 10),
       firstName: "Dr. Sarah",
       lastName: "Johnson",
-      role: Role.COUNSELOR,
+      role: "COUNSELOR",
       active: true,
     },
   });
@@ -80,7 +80,7 @@ async function main() {
       password: await bcrypt.hash("password123", 10),
       firstName: "Principal",
       lastName: "Smith",
-      role: Role.SCHOOL_ADMIN,
+      role: "SCHOOL_ADMIN",
       active: true,
     },
   });
@@ -195,7 +195,9 @@ async function main() {
         studentId: student1Record.id,
         userId: student1.id,
         schoolId: school1.id,
-        subject: ["Mathematics", "English", "Science", "History", "Geography"][i],
+        subject: ["Mathematics", "English", "Science", "History", "Geography"][
+          i
+        ],
         marks: Math.floor(Math.random() * 40) + 60,
         totalMarks: 100,
         percentage: Math.floor(Math.random() * 40) + 60,

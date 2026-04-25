@@ -14,21 +14,25 @@ import logger from "./utils/logger";
 
 const app = express();
 
-// CORS setup
-const corsOptions = {
-  origin: [
-    "https://localhost:5173",
-    "http://localhost:5173",
-    "https://localhost:5174",
-    "http://localhost:5174",
-    "https://localhost:5175",
-    "http://localhost:5175",
-    "http://localhost:3000",
-  ],
-  credentials: true,
-};
+// CORS setup (env-driven)
+const allowedOrigins = [
+  process.env.FRONTEND_URL,
+  process.env.VITE_API_URL,
+  "http://localhost:5173",
+  "https://localhost:5173",
+  "http://localhost:5174",
+  "https://localhost:5174",
+  "http://localhost:5175",
+  "https://localhost:5175",
+  "http://localhost:3000",
+].filter(Boolean);
 
-app.use(cors(corsOptions));
+app.use(
+  cors({
+    origin: allowedOrigins,
+    credentials: true,
+  }),
+);
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ limit: "10mb", extended: true }));
 
