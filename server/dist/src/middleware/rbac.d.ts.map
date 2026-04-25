@@ -1,0 +1,1 @@
+{"version":3,"file":"rbac.d.ts","sourceRoot":"","sources":["../../../src/middleware/rbac.ts"],"names":[],"mappings":"AACA,QAAA,MAAM,KAAK;;;;;;CAMV,CAAC;AAEF,QAAA,MAAM,WAAW,GAAI,GAAG,mBAAY,MAC1B,QAAG,EAAE,QAAG,EAAE,SAAI,QAiBvB,CAAC;AAEF,OAAO,EAAE,WAAW,EAAE,KAAK,EAAE,CAAC"}

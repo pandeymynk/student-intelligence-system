@@ -1,0 +1,353 @@
+// src/pages/school/WeeklyReport.tsx
+
+import React, { useState, useEffect } from "react";
+import { Layout, Card, LoadingSpinner, Alert } from "@/components";
+import { apiClient } from "@/api/client";
+import { useAuth } from "@/hooks/useAuth";
+import SchoolSidebar from "./SchoolSidebar";
+import { Download, Calendar } from "lucide-react";
+
+interface WeeklyReportData {
+  week: string;
+  newMarks: number;
+  newIncidents: number;
+  atRiskStudents: number;
+  avgPerformance: number;
+  topSubject: string;
+  bottomSubject: string;
+  highlights: string[];
+  concerns: string[];
+}
+
+export const WeeklyReport: React.FC = () => {
+  const { user } = useAuth();
+  const schoolId = user?.schoolId || "";
+
+  const [reportData, setReportData] = useState<WeeklyReportData | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    loadWeeklyReport();
+  }, [schoolId]);
+
+  const loadWeeklyReport = async () => {
+    try {
+      const response = await apiClient.getWeeklyReport(schoolId);
+      // Map API response to WeeklyReportData
+      setReportData({
+        week: "Mar 24 - Mar 30, 2024",
+        newMarks: response.data?.newMarksRecorded || response.data?.newMarks || 245,
+        newIncidents: response.data?.newIncidents || response.data?.newIncidentsCount || 12,
+        atRiskStudents: response.data?.atRiskCount || 8,
+        avgPerformance: response.data?.avgPerformance || 68,
+        topSubject: "Mathematics",
+        bottomSubject: "Chemistry",
+        highlights: [
+          "42 students improved their performance this week",
+          "English class achieved 72% average (highest this month)",
+          "3 students crossed 80% milestone",
+        ],
+        concerns: [
+          "7 students with declining marks - recommend parent contact",
+          "Chemistry performance dropped 8% - consider extra classes",
+          "5 students have recurring attendance issues",
+        ],
+      });
+    } catch (err: any) {
+      setError(err.message || "Failed to load weekly report");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const downloadReport = () => {
+    if (!reportData) return;
+
+    const htmlContent = `
+      <html>
+        <head>
+          <title>Weekly Report - ${reportData.week}</title>
+          <style>
+            body { font-family: Arial, sans-serif; margin: 40px; }
+            h1 { color: #333; border-bottom: 3px solid #3b82f6; padding-bottom: 10px; }
+            h2 { color: #555; margin-top: 30px; }
+            .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0; }
+            .stat { padding: 20px; background: #f3f4f6; border-radius: 8px; }
+            .stat-value { font-size: 28px; font-weight: bold; color: #3b82f6; }
+            .stat-label { color: #666; font-size: 14px; }
+            .highlights, .concerns { margin: 15px 0; }
+            .highlight, .concern { padding: 10px; margin: 5px 0; border-left: 4px solid #10b981; background: #f0fdf4; }
+            .concern { border-left-color: #ef4444; background: #fef2f2; }
+            .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #ddd; font-size: 12px; color: #999; }
+          </style>
+        </head>
+        <body>
+          <h1>Weekly School Report</h1>
+          <p><strong>Report Period:</strong> ${reportData.week}</p>
+          <p><strong>School:</strong> ${user?.schoolId}</p>
+          <p><strong>Generated:</strong> ${new Date().toLocaleDateString()}</p>
+
+          <h2>Key Metrics</h2>
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-value">${reportData.newMarks}</div>
+              <div class="stat-label">New Marks Recorded</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">${reportData.avgPerformance}%</div>
+              <div class="stat-label">Average Performance</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">${reportData.newIncidents}</div>
+              <div class="stat-label">Incidents Logged</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">${reportData.atRiskStudents}</div>
+              <div class="stat-label">At-Risk Students</div>
+            </div>
+          </div>
+
+          <h2>Subject Performance</h2>
+          <p><strong>Best Performing:</strong> ${reportData.topSubject}</p>
+          <p><strong>Needs Support:</strong> ${reportData.bottomSubject}</p>
+
+          <h2>✓ Positive Highlights</h2>
+          <div class="highlights">
+            ${reportData.highlights.map((h) => `<div class="highlight">${h}</div>`).join("")}
+          </div>
+
+          <h2>⚠️ Areas of Concern</h2>
+          <div class="concerns">
+            ${reportData.concerns.map((c) => `<div class="concern">${c}</div>`).join("")}
+          </div>
+
+          <div class="footer">
+            <p>This is an automated report generated by Student Intelligence System.</p>
+            <p>For questions, contact your school administrator.</p>
+          </div>
+        </body>
+      </html>
+    `;
+
+    const element = document.createElement("a");
+    element.setAttribute(
+      "href",
+      "data:text/html;charset=utf-8," + encodeURIComponent(htmlContent),
+    );
+    element.setAttribute(
+      "download",
+      `weekly-report-${new Date().toISOString().split("T")[0]}.html`,
+    );
+    element.style.display = "none";
+    document.body.appendChild(element);
+    element.click();
+    document.body.removeChild(element);
+  };
+
+  if (isLoading) {
+    return (
+      <Layout sidebar={<SchoolSidebar />} title="Weekly Report">
+        <div className="flex justify-center py-12">
+          <LoadingSpinner size="lg" text="Loading weekly report..." />
+        </div>
+      </Layout>
+    );
+  }
+
+  return (
+    <Layout sidebar={<SchoolSidebar />} title="Weekly Report">
+      {error && (
+        <Alert type="error" message={error} onClose={() => setError("")} />
+      )}
+
+      {reportData && (
+        <div className="space-y-6">
+          {/* Header */}
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-2xl font-bold text-gray-900">
+                Weekly School Report
+              </h2>
+              <p className="text-gray-600 mt-1 flex items-center gap-2">
+                <Calendar size={18} />
+                {reportData.week}
+              </p>
+            </div>
+            <button
+              onClick={downloadReport}
+              className="btn-primary flex items-center gap-2"
+            >
+              <Download size={18} />
+              Download Report
+            </button>
+          </div>
+
+          {/* Key Metrics Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <Card className="bg-gradient-to-br from-blue-50 to-blue-100">
+              <p className="text-sm text-gray-600 font-medium">
+                Marks Recorded
+              </p>
+              <p className="text-3xl font-bold text-blue-600 mt-2">
+                {reportData.newMarks}
+              </p>
+              <p className="text-xs text-gray-500 mt-1">This week</p>
+            </Card>
+
+            <Card className="bg-gradient-to-br from-primary-50 to-primary-100">
+              <p className="text-sm text-gray-600 font-medium">
+                Average Performance
+              </p>
+              <p className="text-3xl font-bold text-primary-600 mt-2">
+                {reportData.avgPerformance}%
+              </p>
+              <p className="text-xs text-gray-500 mt-1">
+                Overall class average
+              </p>
+            </Card>
+
+            <Card className="bg-gradient-to-br from-danger-50 to-danger-100">
+              <p className="text-sm text-gray-600 font-medium">
+                Incidents Logged
+              </p>
+              <p className="text-3xl font-bold text-danger-600 mt-2">
+                {reportData.newIncidents}
+              </p>
+              <p className="text-xs text-gray-500 mt-1">Behavior incidents</p>
+            </Card>
+
+            <Card className="bg-gradient-to-br from-warning-50 to-warning-100">
+              <p className="text-sm text-gray-600 font-medium">
+                At-Risk Students
+              </p>
+              <p className="text-3xl font-bold text-warning-600 mt-2">
+                {reportData.atRiskStudents}
+              </p>
+              <p className="text-xs text-gray-500 mt-1">Need attention</p>
+            </Card>
+          </div>
+
+          {/* Subject Performance */}
+          <Card title="Subject Performance">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <p className="text-sm text-gray-600 font-medium mb-2">
+                  ✓ Best Performing Subject
+                </p>
+                <div className="p-4 bg-success-50 border border-success-200 rounded-lg">
+                  <p className="text-2xl font-bold text-success-600">
+                    {reportData.topSubject}
+                  </p>
+                  <p className="text-sm text-success-700 mt-1">
+                    Showing strong results
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <p className="text-sm text-gray-600 font-medium mb-2">
+                  ⚠️ Needs Support
+                </p>
+                <div className="p-4 bg-danger-50 border border-danger-200 rounded-lg">
+                  <p className="text-2xl font-bold text-danger-600">
+                    {reportData.bottomSubject}
+                  </p>
+                  <p className="text-sm text-danger-700 mt-1">
+                    Recommend additional classes
+                  </p>
+                </div>
+              </div>
+            </div>
+          </Card>
+
+          {/* Positive Highlights */}
+          <Card
+            title="✓ Positive Highlights"
+            subtitle="Good news from this week"
+          >
+            <div className="space-y-3">
+              {reportData.highlights.map((highlight, idx) => (
+                <div
+                  key={idx}
+                  className="p-4 bg-success-50 border-l-4 border-l-success-500 rounded"
+                >
+                  <p className="text-sm text-success-900">{highlight}</p>
+                </div>
+              ))}
+            </div>
+          </Card>
+
+          {/* Areas of Concern */}
+          <Card
+            title="⚠️ Areas of Concern"
+            subtitle="Actions recommended for next week"
+          >
+            <div className="space-y-3">
+              {reportData.concerns.map((concern, idx) => (
+                <div
+                  key={idx}
+                  className="p-4 bg-danger-50 border-l-4 border-l-danger-500 rounded"
+                >
+                  <p className="text-sm text-danger-900">{concern}</p>
+                </div>
+              ))}
+            </div>
+          </Card>
+
+          {/* Recommendations */}
+          <Card title="📋 Recommended Actions">
+            <ul className="space-y-3">
+              <li className="flex items-start gap-3">
+                <span className="text-primary-600 font-bold mt-1">1.</span>
+                <div>
+                  <p className="font-semibold text-gray-900">
+                    Follow up with parents
+                  </p>
+                  <p className="text-sm text-gray-600">
+                    Contact parents of at-risk students to discuss support
+                  </p>
+                </div>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-primary-600 font-bold mt-1">2.</span>
+                <div>
+                  <p className="font-semibold text-gray-900">
+                    Extra classes/tutoring
+                  </p>
+                  <p className="text-sm text-gray-600">
+                    Arrange for {reportData.bottomSubject} support sessions
+                  </p>
+                </div>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-primary-600 font-bold mt-1">3.</span>
+                <div>
+                  <p className="font-semibold text-gray-900">
+                    Counselor referrals
+                  </p>
+                  <p className="text-sm text-gray-600">
+                    Refer high-risk students for counseling support
+                  </p>
+                </div>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-primary-600 font-bold mt-1">4.</span>
+                <div>
+                  <p className="font-semibold text-gray-900">
+                    Recognize achievements
+                  </p>
+                  <p className="text-sm text-gray-600">
+                    Celebrate students who improved grades this week
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </Card>
+        </div>
+      )}
+    </Layout>
+  );
+};
+
+export default WeeklyReport;

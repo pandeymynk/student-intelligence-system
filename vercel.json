@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "buildCommand": "npm install --prefix ./client && npm run build --prefix ./client",
+  "outputDirectory": "client/dist",
+  "env": {
+    "VITE_API_URL": "@vite_api_url"
+  },
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ]
+}
