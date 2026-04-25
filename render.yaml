@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: student-intelligence-api
+    env: node
+    region: oregon
+    plan: free
+    branch: main
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    rootDir: server
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        value: your-super-secret-jwt-key-change-in-production
+    preDeployCommand: npm install -g typescript
