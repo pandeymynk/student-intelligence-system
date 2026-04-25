@@ -3,6 +3,7 @@
 ## 🚀 YOUR LIVE LINKS
 
 ### ✅ Frontend (LIVE NOW - Deployed to Vercel)
+
 ```
 https://student-intelligence-system-six.vercel.app
 ```
@@ -12,6 +13,7 @@ https://student-intelligence-system-six.vercel.app
 ---
 
 ### ⏳ Backend (Pending - Ready to Deploy to Render)
+
 **Status**: Ready to deploy - See instructions below
 
 ---
@@ -19,6 +21,7 @@ https://student-intelligence-system-six.vercel.app
 ## 📋 NEXT STEPS (5-10 minutes to complete)
 
 ### Step 1: Create GitHub Repository
+
 1. Go to: https://github.com/new
 2. Repository name: `student-intelligence-system`
 3. Make it Public
@@ -67,24 +70,28 @@ git push -u origin main
 Use these to login and test:
 
 **Student:**
+
 ```
 Email: student1@school.com
 Password: password123
 ```
 
 **Parent:**
+
 ```
 Email: parent1@school.com
 Password: password123
 ```
 
 **Counselor:**
+
 ```
 Email: counselor1@school.com
 Password: password123
 ```
 
 **School Admin:**
+
 ```
 Email: admin1@school.com
 Password: password123
@@ -94,10 +101,10 @@ Password: password123
 
 ## 📊 DEPLOYMENT STATUS
 
-| Component | Platform | Status | URL |
-|-----------|----------|--------|-----|
-| **Frontend** | Vercel | ✅ LIVE | https://student-intelligence-system-six.vercel.app |
-| **Backend** | Render | ⏳ PENDING | Will be: `https://student-intelligence-api.onrender.com` |
+| Component    | Platform | Status     | URL                                                      |
+| ------------ | -------- | ---------- | -------------------------------------------------------- |
+| **Frontend** | Vercel   | ✅ LIVE    | https://student-intelligence-system-six.vercel.app       |
+| **Backend**  | Render   | ⏳ PENDING | Will be: `https://student-intelligence-api.onrender.com` |
 
 ---
 
@@ -120,11 +127,13 @@ Password: password123
 ## 🔗 SHARE WITH YOUR TEAM
 
 **Frontend Link** (for users):
+
 ```
 https://student-intelligence-system-six.vercel.app
 ```
 
 **GitHub Repository** (for developers):
+
 ```
 https://github.com/pandeymynk/student-intelligence-system
 ```

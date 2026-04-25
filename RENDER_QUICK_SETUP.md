@@ -7,6 +7,7 @@
 Go to: https://github.com/new
 
 Fill in:
+
 - **Repository name**: `student-intelligence-system`
 - **Description**: Student Intelligence System - Full-stack education platform
 - **Public** (recommended)
@@ -55,13 +56,15 @@ When complete, you'll see: `https://student-intelligence-api.onrender.com`
 5. Go to: **Deployments** tab
 6. Click **Redeploy** on latest deployment
 
-## ✅ DONE! 
+## ✅ DONE!
 
 Your live link:
+
 ```
 https://student-intelligence-system-six.vercel.app
 ```
 
 Demo Credentials:
+
 - Email: `student1@school.com`
 - Password: `password123`
